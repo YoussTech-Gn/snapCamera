@@ -1,9 +1,10 @@
 import FilePermissions from "@/components/FilePermissions";
 import { useCameraPermissions } from "expo-camera";
+import { useRouter } from "expo-router";
 
 const Camera = () => {
-  const cameraPermission = useCameraPermissions();
   const [cameraPer, requestCameraPer] = useCameraPermissions();
+  const router = useRouter();
 
   const allowCamera = async () => {
     const res = await requestCameraPer();
@@ -11,6 +12,7 @@ const Camera = () => {
       alert("Error: Camera permission is required.");
       return false;
     }
+    // router.push("/(requires)/folder");
     return true;
   };
 

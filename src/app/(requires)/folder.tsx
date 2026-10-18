@@ -1,14 +1,26 @@
 import FilePermissions from "@/components/FilePermissions";
-import { usePermissions } from "expo-media-library";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useCameraPermissions, useMicrophonePermissions } from "expo-camera";
+import * as MediaLibrary from "expo-media-library";
+import { useRouter } from "expo-router";
 
-export default function Folder() {
-  const [folderPer, requestFolderPer] = usePermissions();
+const Folder = () => {
+  const [cam] = useCameraPermissions();
+  const [mic] = useMicrophonePermissions();
+  const [media, requestMedia] = MediaLibrary.usePermissions();
+  const router = useRouter();
 
   const allowFolder = async () => {
-    const res = await requestFolderPer();
+    const res = await requestMedia();
     if (!res.granted) {
-      alert("Error: Folder access is required.");
+      alert("Error: Folder permission is required.");
       return false;
+    }
+
+    // نتحقق من الثلاث معاً قبل الحفظ
+    if (cam?.granted && mic?.granted && res.granted) {
+      await AsyncStorage.setItem("permissionsDone", "true");
+      // router.replace("/(tabs)");
     }
     return true;
   };
@@ -17,8 +29,9 @@ export default function Folder() {
     <FilePermissions
       requreFunction={allowFolder}
       animationPaht="Open Folder.json"
-      content="Please provide us access to your folder so we can continue."
+      content="Please provide us access to your files."
       title="Folder"
     />
   );
-}
+};
+export default Folder;

@@ -1,9 +1,11 @@
 import FilePermissions from "@/components/FilePermissions";
 import { useMicrophonePermissions } from "expo-camera";
+import { useRouter } from "expo-router";
 
 function micro() {
   // const cameraPermission = useMicrophonePermissions();
   const [microPer, requestMicroPer] = useMicrophonePermissions();
+  const router = useRouter();
 
   const allowMicro = async () => {
     const res = await requestMicroPer();

@@ -51,11 +51,11 @@ const FilePermissions = ({
             gap: 15,
             marginTop: -50,
             alignItems: "center",
-            width: "6 0%",
+            width: "60%",
           }}
         >
           <Text style={{ fontSize: 30, fontWeight: "600", letterSpacing: 1.5 }}>
-            Enable {title}kw
+            Enable {title}
           </Text>
           <Text
             style={{
