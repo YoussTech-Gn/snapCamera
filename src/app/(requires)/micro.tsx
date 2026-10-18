@@ -1,0 +1,27 @@
+import FilePermissions from "@/components/FilePermissions";
+import { useMicrophonePermissions } from "expo-camera";
+
+function micro() {
+  // const cameraPermission = useMicrophonePermissions();
+  const [microPer, requestMicroPer] = useMicrophonePermissions();
+
+  const allowMicro = async () => {
+    const res = await requestMicroPer();
+    if (!res.granted) {
+      alert("Error: Microphone permission is required.");
+      return false;
+    }
+    return true;
+  };
+
+  return (
+    <FilePermissions
+      requreFunction={allowMicro}
+      animationPaht="Broken Mic.json"
+      content="Please provide us access to your microphone, which is required for audio recording."
+      title="Microphone"
+    />
+  );
+}
+
+export default micro;
