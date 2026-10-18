@@ -7,7 +7,9 @@ import { useRouter } from "expo-router";
 const Folder = () => {
   const [cam] = useCameraPermissions();
   const [mic] = useMicrophonePermissions();
-  const [media, requestMedia] = MediaLibrary.usePermissions();
+  const [media, requestMedia] = MediaLibrary.usePermissions({
+    writeOnly: true,
+  });
   const router = useRouter();
 
   const allowFolder = async () => {

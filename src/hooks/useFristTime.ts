@@ -8,7 +8,7 @@ const useIsfristTime = () => {
 
   const check = async () => {
     try {
-      const res = await async.getItem("hasOpened");
+      const res = await async.getItem("permissionsDone");
       if (res === null) {
         setIsFirstTime(true);
       } else {
