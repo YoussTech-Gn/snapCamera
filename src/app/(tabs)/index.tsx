@@ -1,13 +1,17 @@
-import { Link } from "expo-router";
-import { StyleSheet, Text, View } from "react-native";
-
+import BottomRowTools from "@/components/camera/BottomRowTools";
+import { CameraMode, CameraView } from "expo-camera";
+import { useRef, useState } from "react";
+import { StyleSheet, View } from "react-native";
 export default function TabsHome() {
+  const cameraRef = useRef<CameraView>(null);
+  const [cameraMode, setCameraMode] = useState<CameraMode>("picture");
+  // cameraRef.current
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Welcome</Text>
-      <Link href="/(requires)" style={styles.link}>
-        Open permissions screen
-      </Link>
+      <CameraView ref={cameraRef} style={{ flex: 1 }}>
+        <BottomRowTools setMode={setCameraMode} cameraMode={"picture"} />
+      </CameraView>
+      {/* <Camer/> */}
     </View>
   );
 }
@@ -15,10 +19,6 @@ export default function TabsHome() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 12,
-    padding: 24,
   },
   title: {
     fontSize: 24,

@@ -22,7 +22,7 @@ const Folder = () => {
     // نتحقق من الثلاث معاً قبل الحفظ
     if (cam?.granted && mic?.granted && res.granted) {
       await AsyncStorage.setItem("permissionsDone", "true");
-      // router.replace("/(tabs)");
+      router.replace("/(tabs)");
     }
     return true;
   };

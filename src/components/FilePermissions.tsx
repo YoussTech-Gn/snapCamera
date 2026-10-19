@@ -51,7 +51,7 @@ const FilePermissions = ({
             gap: 15,
             marginTop: -50,
             alignItems: "center",
-            width: "60%",
+            width: "70%",
           }}
         >
           <Text style={{ fontSize: 30, fontWeight: "600", letterSpacing: 1.5 }}>

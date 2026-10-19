@@ -6,6 +6,7 @@ function RootIndex() {
   const { isFirstTime, loading } = useIsfristTime();
   if (isFirstTime) return <Redirect href={"/(requires)"} />;
   if (loading) return <></>;
+  if (!isFirstTime) return <Redirect href={"/(tabs)"} />;
   return (
     <View>
       <Text>Welcome to your Office</Text>

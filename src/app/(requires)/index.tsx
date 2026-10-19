@@ -12,7 +12,7 @@ const Camera = () => {
       alert("Error: Camera permission is required.");
       return false;
     }
-    // router.push("/(requires)/folder");
+    router.replace("/(requires)/micro");
     return true;
   };
 

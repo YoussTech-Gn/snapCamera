@@ -13,6 +13,7 @@ function micro() {
       alert("Error: Microphone permission is required.");
       return false;
     }
+    router.replace("/(requires)/folder");
     return true;
   };
 
