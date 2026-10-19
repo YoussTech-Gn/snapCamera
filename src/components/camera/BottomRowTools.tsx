@@ -7,10 +7,21 @@ import IconButton from "./IconButton";
 interface Props {
   setMode: Dispatch<SetStateAction<CameraMode>>;
   cameraMode: CameraMode;
+  isRecording: boolean;
+  onCapture: () => void;
+  onFlip: () => void;
+  onGallery?: () => void;
 }
 
-function BottomRowTools({ setMode, cameraMode }: Props) {
-  const changeMode = (mode: CameraMode = "picture") => {
+function BottomRowTools({
+  setMode,
+  cameraMode,
+  isRecording,
+  onCapture,
+  onFlip,
+  onGallery,
+}: Props) {
+  const changeMode = (mode: CameraMode) => {
     setMode(mode);
   };
   return (
@@ -40,10 +51,22 @@ function BottomRowTools({ setMode, cameraMode }: Props) {
           gap: 15,
         }}
       >
-        <Text style={setStyle.text} onPress={() => changeMode}>
+        <Text
+          style={[
+            setStyle.text,
+            { fontWeight: cameraMode === "picture" ? "700" : "200" },
+          ]}
+          onPress={() => changeMode("picture")}
+        >
           PHOTO
         </Text>
-        <Text style={setStyle.text} onPress={() => changeMode("video")}>
+        <Text
+          style={[
+            setStyle.text,
+            { fontWeight: cameraMode === "video" ? "700" : "200" },
+          ]}
+          onPress={() => changeMode("video")}
+        >
           VIDEO
         </Text>
       </View>
@@ -51,7 +74,16 @@ function BottomRowTools({ setMode, cameraMode }: Props) {
         style={[setStyle.bottomContainer, setStyle.directionRowItemsCenter]}
       >
         <IconButton androidName="images-outline" onPress={() => {}} />
-        <IconButton androidName="radio-button-on-outline" onPress={() => {}} />
+        <IconButton
+          androidName={
+            isRecording
+              ? "stop-circle"
+              : cameraMode === "video"
+                ? "videocam"
+                : "radio-button-on-outline"
+          }
+          onPress={onCapture}
+        />
         <IconButton androidName="camera-reverse-outline" onPress={() => {}} />
       </View>
     </View>
@@ -79,6 +111,6 @@ const setStyle = StyleSheet.create({
     letterSpacing: 1.5,
     fontSize: 20,
     color: Colors.dark.text,
-    fontWeight: "700",
+    // fontWeight: ,[]
   },
 });
