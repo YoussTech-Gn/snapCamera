@@ -13,6 +13,7 @@ interface IconsProps {
   containerStyle?: StyleProp<ViewStyle>;
   onPress: () => void;
   dimension?: { widht: number; height: number };
+  opacity?: number;
 }
 
 const IconButton = ({
@@ -21,13 +22,14 @@ const IconButton = ({
   dimension,
   isoName,
   onPress,
+  opacity,
 }: IconsProps) => {
   return (
     <TouchableOpacity
       onPress={onPress}
       style={[
         {
-          backgroundColor: "#1a030350",
+          // backgroundColor: "#1a030350",
           // padding: CONTAINER_PADDING,
           // borderRadius: (CONTAINER_WIDTH + CONTAINER_PADDING * 2) / 2,
           width: CONTAINER_WIDTH,
@@ -37,6 +39,7 @@ const IconButton = ({
         },
         containerStyle,
       ]}
+      activeOpacity={opacity}
     >
       <SymbolView
         name={isoName as SFSymbol}
@@ -48,6 +51,11 @@ const IconButton = ({
         fallback={
           <Ionicons size={ICON_SIZE} name={androidName} color={"white"} />
         }
+        animationSpec={{
+          effect: {
+            type: "bounce",
+          },
+        }}
       />
     </TouchableOpacity>
   );
