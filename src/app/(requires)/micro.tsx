@@ -2,7 +2,7 @@ import FilePermissions from "@/components/FilePermissions";
 import { useMicrophonePermissions } from "expo-camera";
 import { useRouter } from "expo-router";
 
-function micro() {
+function MicrophonePermission() {
   // const cameraPermission = useMicrophonePermissions();
   const [microPer, requestMicroPer] = useMicrophonePermissions();
   const router = useRouter();
@@ -27,4 +27,4 @@ function micro() {
   );
 }
 
-export default micro;
+export default MicrophonePermission;
